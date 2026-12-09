@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>見積書デモ | App Service Builder</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/">App Service Builder <span>デモ</span></a>
+      <a class="header-link" href="#how-it-works">仕組みを見る <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">PYTHON × APP SERVICE BUILDER</p>
+      <h1>見積書を、もっと手軽に。</h1>
+      <p>明細を入力して見積書を作成。Python で金額を計算し、ブラウザーから印刷・PDF 保存できます。</p>
+      <p class="notice">デモ用の架空データをお使いください。入力内容は保存されず、再読み込みすると消えます。</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel editor" aria-labelledby="editor-heading">
+        <div class="panel-heading">
+          <div><p class="step">01 / 入力</p><h2 id="editor-heading">見積内容</h2></div>
+          <button type="button" class="button secondary" id="sample-button">サンプルを入力</button>
+        </div>
+        <form id="estimate-form">
+          <div class="field-grid">
+            <label>お客様名 <span>必須</span><input name="customer" required maxlength="80" placeholder="例：株式会社青空商事"></label>
+            <label>発行日 <span>必須</span><input name="date" type="date" required></label>
+            <label class="wide">件名 <span>必須</span><input name="subject" required maxlength="80" placeholder="例：Webサイト制作のお見積り"></label>
+          </div>
+          <div class="section-heading">
+            <div><h3>明細</h3><p>数量と単価は整数で入力してください。</p></div>
+            <button type="button" class="button secondary" id="add-item">＋ 明細を追加</button>
+          </div>
+          <div id="items"></div>
+          <p class="hint">明細は最大20件。消費税は一律10%、小計に対して円未満を切り捨てます。</p>
+          <button type="submit" class="button primary calculate">見積書を作成 <span aria-hidden="true">→</span></button>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel preview-panel" aria-labelledby="preview-heading">
+        <div class="panel-heading preview-toolbar">
+          <div><p class="step">02 / プレビュー</p><h2 id="preview-heading">見積書</h2></div>
+          <button type="button" class="button secondary" id="print-button" disabled>印刷・PDF 保存</button>
+        </div>
+        <div id="empty-preview" class="empty-preview">
+          <div class="document-icon" aria-hidden="true">▤</div>
+          <p>ここに見積書が表示されます</p>
+          <span>内容を入力し「見積書を作成」を押してください。</span>
+        </div>
+        <article id="preview" class="document" hidden aria-label="見積書プレビュー">
+          <div class="document-top"><span>ESTIMATE</span><span id="preview-date"></span></div>
+          <h2>御見積書</h2>
+          <p class="customer"><strong id="preview-customer"></strong> 御中</p>
+          <p class="document-intro">下記の通り、お見積り申し上げます。</p>
+          <div class="subject-line"><span>件名</span><strong id="preview-subject"></strong></div>
+          <div class="total-box"><span>お見積金額（税込）</span><strong id="preview-total"></strong></div>
+          <table>
+            <thead><tr><th>品名</th><th>数量</th><th>単価</th><th>金額</th></tr></thead>
+            <tbody id="preview-items"></tbody>
+          </table>
+          <dl class="totals">
+            <div><dt>小計</dt><dd id="preview-subtotal"></dd></div>
+            <div><dt>消費税（10%）</dt><dd id="preview-tax"></dd></div>
+            <div class="grand-total"><dt>合計</dt><dd id="preview-grand-total"></dd></div>
+          </dl>
+          <p class="document-note">※ この帳票はデモ用です。実際の取引には使用しないでください。</p>
+        </article>
+      </section>
+    </div>
+
+    <section class="builder-section" id="how-it-works" aria-labelledby="builder-heading">
+      <p class="eyebrow">BEHIND THE DEMO</p>
+      <h2 id="builder-heading">このアプリが届くまで</h2>
+      <p>アプリのコードと <code>builder.yaml</code> を用意したら、あとはポータルから操作。環境の構築から公開までの流れをシンプルに体験できます。</p>
+      <div class="flow">
+        <div><span>01</span><h3>ソースを用意</h3><p>Python のコードと設定ファイルを GitHub または ZIP で指定。</p></div>
+        <div><span>02</span><h3>ビルド</h3><p>Builder がソースから実行可能なバージョンを作成。</p></div>
+        <div><span>03</span><h3>デプロイ</h3><p>作成したバージョンを公開。進行状況やログも確認できます。</p></div>
+        <div><span>04</span><h3>アプリを利用</h3><p>HTTPS の URL にアクセス。見積金額は Python で計算します。</p></div>
+      </div>
+      <p class="builder-note">App Service Builder はプレビューです。開発・テスト用途でご利用ください。<a href="https://builder.appservice.azure.com/docs/" target="_blank" rel="noopener noreferrer">公式ドキュメント ↗</a></p>
+    </section>
+  </main>
+  <footer class="shell">App Service Builder × Python <span>見積書デモ</span></footer>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
