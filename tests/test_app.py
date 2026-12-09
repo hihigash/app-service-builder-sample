@@ -12,7 +12,10 @@ class AppTests(unittest.TestCase):
     def test_page_assets_and_health(self):
         page = self.client.get("/")
         self.assertEqual(page.status_code, 200)
-        self.assertIn("見積書を、もっと手軽に。", page.text)
+        self.assertIn("見積もり作成", page.text)
+        self.assertIn("App Service Builder (Python)", page.text)
+        self.assertNotIn("このアプリが届くまで", page.text)
+        self.assertNotIn("仕組みを見る", page.text)
         self.assertEqual(self.client.get("/static/app.js").status_code, 200)
         self.assertEqual(self.client.get("/static/style.css").status_code, 200)
         health = self.client.get("/health")

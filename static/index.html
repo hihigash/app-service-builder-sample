@@ -3,29 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>見積書デモ | App Service Builder</title>
-  <script>
-    (() => {
-      const param = new URLSearchParams(window.location.search).get("scoutTheme");
-      const theme =
-        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      document.documentElement.setAttribute("data-theme", theme);
-    })();
-  </script>
+  <title>見積もり作成 | App Service Builder (Python)</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="/">App Service Builder <span>デモ</span></a>
-      <a class="header-link" href="#how-it-works">仕組みを見る <span aria-hidden="true">↓</span></a>
-    </div>
-  </header>
-
   <main class="shell">
     <section class="intro">
-      <p class="eyebrow">PYTHON × APP SERVICE BUILDER</p>
-      <h1>見積書を、もっと手軽に。</h1>
+      <p class="eyebrow">App Service Builder (Python)</p>
+      <h1>見積もり作成</h1>
       <p>明細を入力して見積書を作成。Python で金額を計算し、ブラウザーから印刷・PDF 保存できます。</p>
       <p class="notice">デモ用の架空データをお使いください。入力内容は保存されず、再読み込みすると消えます。</p>
     </section>
@@ -83,21 +68,8 @@
         </article>
       </section>
     </div>
-
-    <section class="builder-section" id="how-it-works" aria-labelledby="builder-heading">
-      <p class="eyebrow">BEHIND THE DEMO</p>
-      <h2 id="builder-heading">このアプリが届くまで</h2>
-      <p>アプリのコードと <code>builder.yaml</code> を用意したら、あとはポータルから操作。環境の構築から公開までの流れをシンプルに体験できます。</p>
-      <div class="flow">
-        <div><span>01</span><h3>ソースを用意</h3><p>Python のコードと設定ファイルを GitHub または ZIP で指定。</p></div>
-        <div><span>02</span><h3>ビルド</h3><p>Builder がソースから実行可能なバージョンを作成。</p></div>
-        <div><span>03</span><h3>デプロイ</h3><p>作成したバージョンを公開。進行状況やログも確認できます。</p></div>
-        <div><span>04</span><h3>アプリを利用</h3><p>HTTPS の URL にアクセス。見積金額は Python で計算します。</p></div>
-      </div>
-      <p class="builder-note">App Service Builder はプレビューです。開発・テスト用途でご利用ください。<a href="https://builder.appservice.azure.com/docs/" target="_blank" rel="noopener noreferrer">公式ドキュメント ↗</a></p>
-    </section>
   </main>
-  <footer class="shell">App Service Builder × Python <span>見積書デモ</span></footer>
+  <footer class="shell">App Service Builder (Python) <span>見積書デモ</span></footer>
   <script src="/static/app.js" defer></script>
 </body>
 </html>

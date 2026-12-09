@@ -9,6 +9,11 @@ let pendingRequest = null;
 
 const yen = (value) => `¥${value.toLocaleString("ja-JP")}`;
 
+function setStatus(message, { isError = false } = {}) {
+  status.textContent = message;
+  status.classList.toggle("is-error", isError);
+}
+
 function invalidatePreview() {
   if (pendingRequest) {
     pendingRequest.abort();
@@ -17,7 +22,7 @@ function invalidatePreview() {
   preview.hidden = true;
   emptyPreview.hidden = false;
   printButton.disabled = true;
-  status.textContent = "";
+  setStatus("");
 }
 
 function updateItemControls() {
@@ -111,13 +116,13 @@ form.addEventListener("submit", async (event) => {
     unit_price: Number(row.querySelector('[name="unit-price"]').value),
   }));
   if (!details.customer || !details.subject || estimateItems.some((item) => !item.name)) {
-    status.textContent = "お客様名、件名、品名には空白以外の文字を入力してください。";
+    setStatus("お客様名、件名、品名には空白以外の文字を入力してください。", { isError: true });
     return;
   }
 
   const controller = new AbortController();
   pendingRequest = controller;
-  status.textContent = "Python で計算しています…";
+  setStatus("Python で計算しています…");
   try {
     const response = await fetch("/api/estimate", {
       method: "POST",
@@ -129,10 +134,10 @@ form.addEventListener("submit", async (event) => {
     if (!response.ok) throw new Error(result.message || "計算に失敗しました。入力内容を確認してください。");
     if (pendingRequest !== controller) return;
     renderEstimate(result, details, estimateItems);
-    status.textContent = "計算が完了しました。";
+    setStatus("計算が完了しました。");
   } catch (error) {
     if (pendingRequest === controller && error.name !== "AbortError") {
-      status.textContent = error.message || "通信に失敗しました。もう一度お試しください。";
+      setStatus(error.message || "通信に失敗しました。もう一度お試しください。", { isError: true });
     }
   } finally {
     if (pendingRequest === controller) pendingRequest = null;
